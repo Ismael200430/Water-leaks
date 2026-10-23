@@ -1,0 +1,22 @@
+meta {
+  name: Crear reporte (sin foto - debe fallar)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/reports
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  address: Calle Falsa 123
+  description: Prueba sin foto
+  severity: low
+  reporterPhone: 477-000-0000
+}
+
+docs {
+  Sin el campo photo debe responder 400: La foto de la fuga es obligatoria.
+}

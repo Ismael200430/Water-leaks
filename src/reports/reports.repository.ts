@@ -11,9 +11,11 @@ export class ReportsRepository {
     private readonly repository: Repository<Report>,
   ) {}
 
-  create(dto: CreateReportDto): Report {
+  create(dto: CreateReportDto, photoUrl: string): Report {
     return this.repository.create({
       ...dto,
+      photoUrl,
+      repairPhotoUrl: null,
       isResolved: false,
     });
   }

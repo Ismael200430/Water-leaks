@@ -1,0 +1,23 @@
+meta {
+  name: Crear reporte (severity invalida - debe fallar)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/reports
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  address: Calle Falsa 123
+  description: Prueba de validacion
+  severity: critical
+  reporterPhone: 477-000-0000
+  photo: @file(fuga.jpg)
+}
+
+docs {
+  Debe responder 400: severity solo acepta low, medium o high.
+}

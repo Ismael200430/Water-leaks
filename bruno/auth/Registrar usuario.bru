@@ -1,0 +1,29 @@
+meta {
+  name: Registrar usuario
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Ismael",
+    "email": "ismael@example.com",
+    "password": "secreta123",
+    "isNotificationEnabled": true
+  }
+}
+
+docs {
+  Crea un usuario del sistema (tabla SYSTEM_USER).
+  La respuesta debe mostrar el password ya hasheado con bcryptjs, nunca en texto plano.
+}

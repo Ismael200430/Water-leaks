@@ -24,6 +24,12 @@ export class Report {
   @Column({ type: 'varchar', name: 'reporter_phone' })
   reporterPhone: string;
 
+  @Column({ type: 'varchar', name: 'photo_url', default: '' })
+  photoUrl: string;
+
+  @Column({ type: 'varchar', name: 'repair_photo_url', nullable: true })
+  repairPhotoUrl: string | null;
+
   @Column({ type: 'boolean', name: 'is_resolved', default: false })
   isResolved: boolean;
 

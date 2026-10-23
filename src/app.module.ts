@@ -7,6 +7,7 @@ import { ReportsModule } from './reports/reports.module';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { EmailModule } from './email/email.module';
+import { StorageModule } from './storage/storage.module';
 
 @Module({
   imports: [
@@ -19,12 +20,14 @@ import { EmailModule } from './email/email.module';
       database: envs.dbName,
       entities: [Report, User],
       synchronize: false,
-      migrationsRun: false,
+      migrations: [__dirname + '/database/migrations/*{.ts,.js}'],
+      migrationsRun: true,
     }),
     ReportsModule,
     UsersModule,
     AuthModule,
     EmailModule,
+    StorageModule,
   ],
 })
 export class AppModule {}

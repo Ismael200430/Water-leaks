@@ -6,11 +6,21 @@ const severityLabels: Record<string, { label: string; color: string }> = {
   high: { label: 'Alta', color: '#d32f2f' },
 };
 
+// Evita que texto escrito por el ciudadano se interprete como HTML en el correo.
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 /**
  * Genera el HTML del correo enviado a la cuadrilla de mantenimiento
  * cuando un ciudadano reporta una fuga de agua.
  */
-export function generateReportTemplate(dto: CreateReportDto): string {
+export function generateReportTemplate(dto: CreateReportDto, photoUrl: string): string {
   const severityInfo = severityLabels[dto.severity] ?? {
     label: dto.severity,
     color: '#555555',
@@ -30,7 +40,7 @@ export function generateReportTemplate(dto: CreateReportDto): string {
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px; background-color:#ffffff; border-radius:8px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,0.1);">
               <tr>
                 <td style="background-color:#0d47a1; padding:20px 24px;">
-                  <h1 style="margin:0; color:#ffffff; font-size:20px;">💧 Nuevo reporte de fuga de agua</h1>
+                  <h1 style="margin:0; color:#ffffff; font-size:20px;">💧 AguaFix - Nuevo reporte de fuga</h1>
                 </td>
               </tr>
               <tr>
@@ -43,11 +53,11 @@ export function generateReportTemplate(dto: CreateReportDto): string {
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse; font-size:14px; color:#333333;">
                     <tr>
                       <td style="padding:10px 12px; border:1px solid #e0e0e0; background-color:#fafafa; width:160px; font-weight:bold;">Direccion</td>
-                      <td style="padding:10px 12px; border:1px solid #e0e0e0;">${dto.address}</td>
+                      <td style="padding:10px 12px; border:1px solid #e0e0e0;">${escapeHtml(dto.address)}</td>
                     </tr>
                     <tr>
                       <td style="padding:10px 12px; border:1px solid #e0e0e0; background-color:#fafafa; font-weight:bold;">Descripcion</td>
-                      <td style="padding:10px 12px; border:1px solid #e0e0e0;">${dto.description}</td>
+                      <td style="padding:10px 12px; border:1px solid #e0e0e0;">${escapeHtml(dto.description)}</td>
                     </tr>
                     <tr>
                       <td style="padding:10px 12px; border:1px solid #e0e0e0; background-color:#fafafa; font-weight:bold;">Severidad</td>
@@ -59,12 +69,15 @@ export function generateReportTemplate(dto: CreateReportDto): string {
                     </tr>
                     <tr>
                       <td style="padding:10px 12px; border:1px solid #e0e0e0; background-color:#fafafa; font-weight:bold;">Telefono de contacto</td>
-                      <td style="padding:10px 12px; border:1px solid #e0e0e0;">${dto.reporterPhone}</td>
+                      <td style="padding:10px 12px; border:1px solid #e0e0e0;">${escapeHtml(dto.reporterPhone)}</td>
                     </tr>
                   </table>
 
+                  <p style="margin:24px 0 8px 0; color:#333333; font-size:14px; font-weight:bold;">Foto de la fuga</p>
+                  <img src="${escapeHtml(photoUrl)}" alt="Foto de la fuga reportada" width="552" style="display:block; width:100%; max-width:552px; height:auto; border:1px solid #e0e0e0; border-radius:6px;" />
+
                   <p style="margin:24px 0 0 0; color:#777777; font-size:12px;">
-                    Este correo fue generado automaticamente por el sistema de reportes de fugas de agua del municipio.
+                    Este correo fue generado automaticamente por el sistema AguaFix del municipio.
                     Favor de atender el reporte a la brevedad.
                   </p>
                 </td>

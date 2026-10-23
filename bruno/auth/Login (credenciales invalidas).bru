@@ -1,0 +1,26 @@
+meta {
+  name: Login (credenciales invalidas)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "ismael@example.com",
+    "password": "password-incorrecta"
+  }
+}
+
+docs {
+  Debe responder 400 Bad Request con el mensaje "Credenciales invalidas".
+}

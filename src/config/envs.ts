@@ -23,6 +23,12 @@ export const envs = {
   mailPassword: env.get('MAIL_PASSWORD').required().asString(),
   mailFrom: env.get('MAIL_FROM').required().asString(),
 
+  // AWS S3 (almacenamiento de fotos)
+  awsRegion: env.get('AWS_REGION').required().asString(),
+  awsAccessKeyId: env.get('AWS_ACCESS_KEY_ID').required().asString(),
+  awsSecretAccessKey: env.get('AWS_SECRET_ACCESS_KEY').required().asString(),
+  awsS3Bucket: env.get('AWS_S3_BUCKET').required().asString(),
+
   // Correo de la cuadrilla de mantenimiento
   maintenanceCrewEmail: env.get('MAINTENANCE_CREW_EMAIL').required().asEmailString(),
 };

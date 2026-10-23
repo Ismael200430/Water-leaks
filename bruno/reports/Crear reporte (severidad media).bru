@@ -1,0 +1,23 @@
+meta {
+  name: Crear reporte (severidad media)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/reports
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  address: Av. Insurgentes #456, Col. Moderna
+  description: Goteo visible en la banqueta cerca del parque
+  severity: medium
+  reporterPhone: 477-987-6543
+  photo: @file(fuga.jpg)
+}
+
+docs {
+  Igual que la anterior, con severidad media. Recuerda elegir un archivo en photo.
+}

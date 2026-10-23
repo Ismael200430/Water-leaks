@@ -1,0 +1,23 @@
+meta {
+  name: Crear reporte (severidad alta)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/reports
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  address: Calle Hidalgo #123, Col. Centro
+  description: Fuga constante saliendo de la coladera
+  severity: high
+  reporterPhone: 477-123-4567
+  photo: @file(fuga.jpg)
+}
+
+docs {
+  Multipart: campos del reporte + archivo photo (elige una foto en la pestana Body). Sube la foto a S3 (reports/), guarda el reporte con photoUrl y envia el correo con la foto.
+}
