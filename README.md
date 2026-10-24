@@ -11,7 +11,7 @@ publicada automaticamente en Docker Hub con **GitHub Actions**.
 - `env-var` + `dotenv` (`src/config/envs.ts`), `bcryptjs`, `nodemailer`
 - `@aws-sdk/client-s3` (StorageModule)
 - Docker (`node:22-alpine`), GitHub Actions
-- Arquitectura por modulos: `module -> controller -> service -> repository`
+- Arquitectura por modulos: `module -> controller -> service ->`
 
 ## Estructura
 
