@@ -8,6 +8,7 @@ import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { EmailModule } from './email/email.module';
 import { StorageModule } from './storage/storage.module';
+import { AppController } from './app.controller';
 
 @Module({
   imports: [
@@ -29,5 +30,6 @@ import { StorageModule } from './storage/storage.module';
     EmailModule,
     StorageModule,
   ],
+  controllers: [AppController],
 })
 export class AppModule {}
