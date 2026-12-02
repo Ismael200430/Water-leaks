@@ -10,12 +10,17 @@ export class StorageService {
   private readonly s3: S3Client;
 
   constructor() {
+    // Con llaves en el .env (desarrollo local) se usan tal cual; sin llaves
+    // (EC2) el SDK toma las credenciales del rol IAM de la instancia.
+    const hasKeys = envs.awsAccessKeyId && envs.awsSecretAccessKey;
     this.s3 = new S3Client({
       region: envs.awsRegion,
-      credentials: {
-        accessKeyId: envs.awsAccessKeyId,
-        secretAccessKey: envs.awsSecretAccessKey,
-      },
+      ...(hasKeys && {
+        credentials: {
+          accessKeyId: envs.awsAccessKeyId as string,
+          secretAccessKey: envs.awsSecretAccessKey as string,
+        },
+      }),
     });
   }
 

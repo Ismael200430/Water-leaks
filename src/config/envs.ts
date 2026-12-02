@@ -25,8 +25,9 @@ export const envs = {
 
   // AWS S3 (almacenamiento de fotos)
   awsRegion: env.get('AWS_REGION').required().asString(),
-  awsAccessKeyId: env.get('AWS_ACCESS_KEY_ID').required().asString(),
-  awsSecretAccessKey: env.get('AWS_SECRET_ACCESS_KEY').required().asString(),
+  // Opcionales: en EC2 el SDK usa el rol IAM de la instancia (sin llaves en el servidor)
+  awsAccessKeyId: env.get('AWS_ACCESS_KEY_ID').asString(),
+  awsSecretAccessKey: env.get('AWS_SECRET_ACCESS_KEY').asString(),
   awsS3Bucket: env.get('AWS_S3_BUCKET').required().asString(),
 
   // Correo de la cuadrilla de mantenimiento
