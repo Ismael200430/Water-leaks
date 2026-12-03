@@ -8,7 +8,7 @@ export class AppController {
     return {
       name: 'AguaFix API',
       status: 'ok',
-      version: '1.0.0',
+      version: '1.0.1',
       timestamp: new Date().toISOString(),
     };
   }
