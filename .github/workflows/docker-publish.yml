@@ -1,4 +1,4 @@
-name: Publicar imagen en Docker Hub
+name: Publicar imagen y desplegar
 
 on:
   push:
@@ -26,3 +26,19 @@ jobs:
           context: .
           push: true
           tags: ${{ secrets.DOCKER_USER }}/aguafix:latest
+
+  deploy:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    steps:
+      - name: Desplegar en la EC2 por SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ubuntu
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd /opt/aguafix
+            docker compose pull
+            docker compose up -d
+            docker image prune -f
